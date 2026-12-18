@@ -1,0 +1,2 @@
+# Скопіюй у terraform.tfvars (у .gitignore). Пароль: лише літери й цифри, 12+ символів
+db_password = "ZminyMenePaSsw0rd2026"

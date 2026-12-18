@@ -1,0 +1,9 @@
+{
+  "name": "notes-api",
+  "version": "1.0.0",
+  "description": "Minimal REST API for cloud deployment lab",
+  "main": "src/index.js",
+  "scripts": { "start": "node src/index.js" },
+  "engines": { "node": ">=22" },
+  "dependencies": { "express": "^4.21.2", "pg": "^8.13.1" }
+}
