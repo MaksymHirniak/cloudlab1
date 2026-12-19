@@ -34,6 +34,11 @@ resource "aws_iam_role_policy_attachment" "task_execution" {
 # --- Кластер і задача ---
 resource "aws_ecs_cluster" "main" {
   name = "${var.project}-cluster"
+
+  setting {
+    name  = "containerInsights"
+    value = "enabled"
+  }
 }
 
 resource "aws_ecs_task_definition" "app" {
@@ -54,6 +59,8 @@ resource "aws_ecs_task_definition" "app" {
       { name = "DATABASE_URL", value = "postgres://${aws_db_instance.main.username}:${urlencode(var.db_password)}@${aws_db_instance.main.address}:5432/${aws_db_instance.main.db_name}" },
       { name = "DB_SSL", value = "true" },
       { name = "PORT", value = "3000" },
+      { name = "CACHE_ENABLED", value = tostring(var.cache_enabled) },
+      { name = "CACHE_TTL_SECONDS", value = "45" },
     ]
     logConfiguration = {
       logDriver = "awslogs"
@@ -124,5 +131,14 @@ resource "aws_ecs_service" "app" {
     container_port   = 3000
   }
 
+  lifecycle {
+    ignore_changes = [desired_count]
+  }
+
   depends_on = [aws_lb_listener.http]
+}
+
+variable "cache_enabled" {
+  type    = bool
+  default = false
 }
